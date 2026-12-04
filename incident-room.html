@@ -1,0 +1,1710 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cyber Smart | مركز العمليات السيبرانية</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap');
+
+:root {
+    --bg: #070d1b;
+    --panel: #101c31;
+    --panel2: #14243d;
+    --cyan: #22d3ee;
+    --blue: #3b82f6;
+    --text: #edf6ff;
+    --muted: #91a4bd;
+    --border: rgba(110,160,210,.18);
+    --green: #4ade80;
+    --red: #fb7185;
+    --yellow: #facc15;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Cairo', Arial, sans-serif;
+    background:
+        radial-gradient(ellipse at 15% 5%, rgba(14,165,233,.13), transparent 35%),
+        radial-gradient(ellipse at 90% 35%, rgba(37,99,235,.10), transparent 35%),
+        var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    line-height: 1.9;
+    overflow-x: hidden;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    opacity: .16;
+    z-index: -1;
+    background-image:
+        linear-gradient(rgba(34,211,238,.08) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(34,211,238,.08) 1px, transparent 1px);
+    background-size: 42px 42px;
+    mask-image: linear-gradient(to bottom, black, transparent 85%);
+}
+
+.container {
+    width: min(1180px, 94%);
+    margin: auto;
+    padding: 24px 0 45px;
+}
+
+/* HEADER */
+
+.topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 22px;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.brand-icon {
+    width: 48px;
+    height: 48px;
+    display: grid;
+    place-items: center;
+    border-radius: 15px;
+    color: var(--cyan);
+    font-size: 25px;
+    background: linear-gradient(145deg, #123b55, #10213a);
+    border: 1px solid rgba(34,211,238,.35);
+    box-shadow: 0 0 25px rgba(34,211,238,.13);
+}
+
+.brand-name {
+    font-size: 20px;
+    font-weight: 900;
+    letter-spacing: .5px;
+}
+
+.brand-name span {
+    color: var(--cyan);
+}
+
+.back-link {
+    text-decoration: none;
+    color: #c4d7eb;
+    background: rgba(16,28,49,.8);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 8px 15px;
+    font-size: 13px;
+    transition: .25s;
+}
+
+.back-link:hover {
+    border-color: var(--cyan);
+    color: var(--cyan);
+    transform: translateY(-2px);
+}
+
+/* HERO */
+
+.hero {
+    position: relative;
+    overflow: hidden;
+    padding: 38px;
+    border-radius: 24px;
+    border: 1px solid rgba(34,211,238,.24);
+    background:
+        linear-gradient(115deg, rgba(13,39,65,.98), rgba(13,24,44,.96) 65%, rgba(10,38,58,.96));
+    box-shadow: 0 18px 55px rgba(0,0,0,.24);
+    margin-bottom: 24px;
+}
+
+.hero::before {
+    content: "";
+    position: absolute;
+    width: 300px;
+    height: 300px;
+    border-radius: 50%;
+    background: rgba(34,211,238,.12);
+    filter: blur(70px);
+    left: -90px;
+    top: -120px;
+    animation: glow 5s ease-in-out infinite alternate;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 1;
+}
+
+.eyebrow {
+    color: var(--cyan);
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    margin-bottom: 8px;
+}
+
+.hero h1 {
+    font-size: clamp(25px, 4vw, 38px);
+    font-weight: 900;
+    line-height: 1.5;
+    margin-bottom: 9px;
+}
+
+.hero h1 span {
+    color: var(--cyan);
+}
+
+.hero p {
+    color: #b5c9df;
+    max-width: 760px;
+    font-size: 14px;
+}
+
+.hero-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+    margin-top: 22px;
+}
+
+.hero-tag {
+    border: 1px solid rgba(34,211,238,.23);
+    background: rgba(7,18,34,.55);
+    color: #c8f5ff;
+    border-radius: 30px;
+    padding: 6px 13px;
+    font-size: 12px;
+}
+
+/* GENERAL */
+
+.section-heading {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 30px 0 15px;
+}
+
+.section-number {
+    width: 36px;
+    height: 36px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    border-radius: 11px;
+    color: var(--cyan);
+    background: rgba(34,211,238,.10);
+    border: 1px solid rgba(34,211,238,.25);
+    font-weight: 900;
+}
+
+.section-heading h2 {
+    font-size: 19px;
+    font-weight: 800;
+}
+
+.section-heading p {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.panel {
+    background: linear-gradient(145deg, rgba(17,31,53,.97), rgba(12,24,42,.97));
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 23px;
+    margin-bottom: 18px;
+    box-shadow: 0 12px 35px rgba(0,0,0,.13);
+}
+
+.panel-intro {
+    color: #aebfd3;
+    font-size: 13px;
+    margin-bottom: 15px;
+}
+
+/* STUDENT */
+
+.student-layout {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: end;
+    gap: 18px;
+}
+
+.field-label {
+    display: block;
+    color: #d9e9f8;
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 7px;
+}
+
+input[type="text"],
+select,
+textarea {
+    width: 100%;
+    color: var(--text);
+    background: #091426;
+    border: 1px solid #2b405c;
+    border-radius: 11px;
+    padding: 12px 14px;
+    font-family: inherit;
+    font-size: 13px;
+    outline: none;
+    transition: .25s;
+}
+
+input[type="text"]:focus,
+select:focus,
+textarea:focus {
+    border-color: var(--cyan);
+    box-shadow: 0 0 0 3px rgba(34,211,238,.09);
+}
+
+select option {
+    background: #101c31;
+}
+
+.helper {
+    color: var(--muted);
+    font-size: 11px;
+    margin-top: 7px;
+}
+
+.status-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    color: var(--green);
+    font-size: 12px;
+    background: rgba(74,222,128,.08);
+    border: 1px solid rgba(74,222,128,.18);
+    border-radius: 30px;
+    padding: 7px 12px;
+    white-space: nowrap;
+}
+
+.status-dot {
+    width: 7px;
+    height: 7px;
+    background: var(--green);
+    border-radius: 50%;
+    box-shadow: 0 0 10px var(--green);
+}
+
+/* CASE CARDS */
+
+.case-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+}
+
+.case-card {
+    position: relative;
+    overflow: hidden;
+    min-height: 190px;
+    text-align: right;
+    cursor: pointer;
+    padding: 20px;
+    border-radius: 16px;
+    border: 1px solid #263c59;
+    background: linear-gradient(145deg, #101e34, #0b172a);
+    transition: transform .25s, border-color .25s, box-shadow .25s;
+}
+
+.case-card::after {
+    content: "";
+    position: absolute;
+    width: 110px;
+    height: 110px;
+    left: -40px;
+    bottom: -50px;
+    background: rgba(34,211,238,.10);
+    filter: blur(35px);
+    transition: .3s;
+}
+
+.case-card:hover {
+    transform: translateY(-5px);
+    border-color: rgba(34,211,238,.65);
+    box-shadow: 0 12px 30px rgba(0,0,0,.25);
+}
+
+.case-card.active {
+    border: 1px solid var(--cyan);
+    background: linear-gradient(145deg, #12344c, #10223a);
+    box-shadow: 0 0 0 2px rgba(34,211,238,.08), 0 10px 30px rgba(34,211,238,.08);
+}
+
+.case-icon {
+    width: 42px;
+    height: 42px;
+    display: grid;
+    place-items: center;
+    border-radius: 12px;
+    background: rgba(34,211,238,.10);
+    color: var(--cyan);
+    font-size: 20px;
+    margin-bottom: 13px;
+}
+
+.case-card h3 {
+    font-size: 14px;
+    margin-bottom: 6px;
+    position: relative;
+    z-index: 1;
+}
+
+.case-card p {
+    color: var(--muted);
+    font-size: 11px;
+    line-height: 1.8;
+    position: relative;
+    z-index: 1;
+}
+
+.case-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 7px;
+    margin-top: 13px;
+    position: relative;
+    z-index: 1;
+}
+
+.case-tag {
+    font-size: 10px;
+    padding: 3px 9px;
+    border-radius: 30px;
+    color: #b8eefa;
+    background: rgba(34,211,238,.10);
+    border: 1px solid rgba(34,211,238,.15);
+}
+
+.case-done {
+    color: var(--green);
+    font-size: 10px;
+}
+
+/* PROGRESS */
+
+.progress-box {
+    margin-top: 22px;
+    padding: 15px;
+    border-radius: 13px;
+    background: rgba(5,14,27,.6);
+    border: 1px solid var(--border);
+}
+
+.progress-top {
+    display: flex;
+    justify-content: space-between;
+    color: #b5c9df;
+    font-size: 12px;
+    margin-bottom: 9px;
+}
+
+.progress-track {
+    height: 8px;
+    background: #233650;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    width: 0;
+    border-radius: 20px;
+    background: linear-gradient(90deg, #0ea5e9, #22d3ee);
+    box-shadow: 0 0 15px rgba(34,211,238,.4);
+    transition: width .5s ease;
+}
+
+/* INVESTIGATION STAGES */
+
+.stage-track {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 9px;
+    margin-bottom: 18px;
+}
+
+.stage {
+    text-align: center;
+    padding: 12px 6px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    background: rgba(12,24,42,.8);
+    color: #758ba7;
+    font-size: 11px;
+    transition: .25s;
+}
+
+.stage span {
+    display: block;
+    font-size: 19px;
+    margin-bottom: 3px;
+}
+
+.stage.active {
+    color: var(--cyan);
+    border-color: rgba(34,211,238,.5);
+    background: rgba(34,211,238,.09);
+    box-shadow: 0 0 18px rgba(34,211,238,.07);
+}
+
+.stage.completed {
+    color: var(--green);
+    border-color: rgba(74,222,128,.3);
+}
+
+/* CASE DETAILS */
+
+.case-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 15px;
+}
+
+.case-header h3 {
+    font-size: 19px;
+    color: var(--cyan);
+}
+
+.case-description {
+    padding: 20px;
+    border-radius: 13px;
+    border-right: 3px solid var(--cyan);
+    background: linear-gradient(100deg, rgba(34,211,238,.07), rgba(7,18,34,.65));
+    color: #d1e1f1;
+    font-size: 13px;
+}
+
+/* EVIDENCE */
+
+.evidence-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+}
+
+.evidence-card {
+    padding: 15px;
+    border-radius: 13px;
+    border: 1px solid #293e5a;
+    background: rgba(7,18,34,.65);
+    transition: .2s;
+}
+
+.evidence-card:has(input:checked) {
+    border-color: var(--cyan);
+    background: rgba(34,211,238,.07);
+    box-shadow: 0 0 15px rgba(34,211,238,.06);
+}
+
+.evidence-card label {
+    display: flex;
+    align-items: flex-start;
+    gap: 11px;
+    cursor: pointer;
+}
+
+.evidence-card input {
+    width: 17px;
+    height: 17px;
+    margin-top: 6px;
+    flex-shrink: 0;
+    accent-color: var(--cyan);
+    cursor: pointer;
+}
+
+.evidence-card strong {
+    display: block;
+    font-size: 13px;
+    color: #e4f4ff;
+}
+
+.evidence-card p {
+    color: var(--muted);
+    font-size: 11px;
+    margin-top: 4px;
+    line-height: 1.8;
+}
+
+.evidence-count {
+    color: var(--cyan);
+    font-size: 12px;
+    margin-top: 13px;
+}
+
+.hint {
+    padding: 13px 15px;
+    margin-top: 17px;
+    border-radius: 11px;
+    background: rgba(250,204,21,.07);
+    border: 1px solid rgba(250,204,21,.2);
+    color: #f4d77a;
+    font-size: 12px;
+}
+
+/* QUESTIONS */
+
+.question {
+    padding: 16px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.question:last-of-type {
+    border-bottom: none;
+}
+
+.question-title {
+    font-size: 13px;
+    font-weight: 800;
+    color: #dcecff;
+    margin-bottom: 9px;
+}
+
+.question-title span {
+    color: var(--cyan);
+    margin-left: 5px;
+}
+
+textarea {
+    resize: vertical;
+    min-height: 115px;
+}
+
+/* BUTTONS */
+
+.btn {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    border: 1px solid transparent;
+    border-radius: 10px;
+    padding: 11px 19px;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: .25s;
+    margin-top: 15px;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.12);
+}
+
+.btn-primary {
+    color: #04121e;
+    background: linear-gradient(110deg, #22d3ee, #38bdf8);
+    box-shadow: 0 7px 20px rgba(34,211,238,.16);
+}
+
+.btn-secondary {
+    color: #d9e9f8;
+    background: #1a2d48;
+    border-color: #344c6c;
+}
+
+.btn-success {
+    color: #052014;
+    background: linear-gradient(110deg, #4ade80, #22c55e);
+}
+
+.button-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+}
+
+/* RESULTS */
+
+.result-box {
+    display: none;
+    animation: appear .45s ease;
+}
+
+.result-top {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--border);
+}
+
+.score-circle {
+    width: 112px;
+    height: 112px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background:
+        radial-gradient(circle, #10243c 57%, transparent 59%),
+        conic-gradient(var(--cyan) 0deg, #1d3a56 0deg);
+    border: 1px solid rgba(34,211,238,.3);
+    box-shadow: 0 0 25px rgba(34,211,238,.10);
+}
+
+.score-circle strong {
+    font-size: 23px;
+    color: var(--cyan);
+}
+
+.score-circle small {
+    display: block;
+    text-align: center;
+    font-size: 9px;
+    color: var(--muted);
+}
+
+.result-message h3 {
+    color: var(--cyan);
+    font-size: 18px;
+    margin-bottom: 5px;
+}
+
+.result-message p {
+    color: #aebfd3;
+    font-size: 12px;
+}
+
+.result-details {
+    margin-top: 17px;
+}
+
+.feedback-item {
+    padding: 14px;
+    border-radius: 11px;
+    margin-top: 10px;
+    background: rgba(7,18,34,.65);
+    border: 1px solid var(--border);
+    font-size: 12px;
+}
+
+.feedback-item strong {
+    display: block;
+    color: #e7f4ff;
+    margin-bottom: 4px;
+}
+
+.feedback-item p {
+    color: #aebfd3;
+}
+
+.feedback-correct {
+    border-right: 3px solid var(--green);
+}
+
+.feedback-wrong {
+    border-right: 3px solid var(--red);
+}
+
+/* REPORT */
+
+.report {
+    display: none;
+    background: #f8fbff;
+    color: #182b43;
+    border-radius: 13px;
+    padding: 27px;
+    margin-top: 20px;
+    line-height: 2;
+    animation: appear .4s ease;
+}
+
+.report h2 {
+    color: #087e9b;
+    margin-bottom: 10px;
+}
+
+.report h3 {
+    color: #164e63;
+    margin-top: 16px;
+}
+
+.report p,
+.report li {
+    font-size: 13px;
+}
+
+.report hr {
+    border: none;
+    border-top: 1px solid #cbd5e1;
+    margin: 13px 0;
+}
+
+.small-note {
+    color: var(--muted);
+    font-size: 11px;
+    margin-top: 9px;
+}
+
+.hidden {
+    display: none !important;
+}
+
+footer {
+    text-align: center;
+    color: #637994;
+    font-size: 11px;
+    padding: 25px 0 5px;
+}
+
+/* ANIMATIONS */
+
+@keyframes glow {
+    from { transform: scale(.9); opacity: .6; }
+    to { transform: scale(1.2); opacity: 1; }
+}
+
+@keyframes appear {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 800px) {
+    .case-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .student-layout {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media(max-width: 560px) {
+    .container {
+        width: 92%;
+        padding-top: 15px;
+    }
+
+    .hero {
+        padding: 24px 19px;
+    }
+
+    .panel {
+        padding: 16px;
+    }
+
+    .case-grid,
+    .evidence-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .stage {
+        font-size: 9px;
+        padding: 9px 3px;
+    }
+
+    .stage span {
+        font-size: 16px;
+    }
+
+    .topbar {
+        align-items: flex-start;
+    }
+
+    .brand-name {
+        font-size: 16px;
+    }
+}
+
+@media print {
+    body {
+        background: white;
+        color: #172033;
+    }
+
+    body::before,
+    .topbar,
+    .hero,
+    .section-heading,
+    #student-section,
+    #case-selection,
+    #investigation-area,
+    #evaluation-result,
+    #report-actions,
+    footer {
+        display: none !important;
+    }
+
+    .container {
+        width: 100%;
+        padding: 0;
+    }
+
+    .report {
+        display: block !important;
+        border: none;
+        margin: 0;
+    }
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+    <div class="topbar">
+        <div class="brand">
+            <div class="brand-icon">⌘</div>
+            <div class="brand-name">CYBER <span>SMART</span></div>
+        </div>
+
+        <a href="index.html" class="back-link">← العودة للمنصة</a>
+    </div>
+
+    <header class="hero">
+        <div class="hero-content">
+            <div class="eyebrow">CYBER SECURITY OPERATIONS CENTER</div>
+            <h1>مركز العمليات <span>السيبرانية</span></h1>
+            <p>
+                مرحبًا بك في غرفة تحليل الحوادث. استقبل البلاغ، افحص الأدلة،
+                حلل المؤشرات، قيّم مستوى الخطورة، ثم اتخذ قرارك كمحلل سيبراني.
+                كل قرار تتخذه جزء من تحقيقك.
+            </p>
+
+            <div class="hero-tags">
+                <span class="hero-tag">◈ تحليل الأدلة</span>
+                <span class="hero-tag">◈ تقييم المخاطر</span>
+                <span class="hero-tag">◈ اتخاذ القرار</span>
+                <span class="hero-tag">◈ تقارير التحقيق</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- STUDENT -->
+    <div class="section-heading">
+        <div class="section-number">01</div>
+        <div>
+            <h2>بيانات المحلل</h2>
+            <p>سجّل بياناتك قبل بدء التحقيق</p>
+        </div>
+    </div>
+
+    <section class="panel" id="student-section">
+        <div class="student-layout">
+            <div>
+                <label class="field-label" for="student-name">اسم الطالب</label>
+                <input type="text" id="student-name" placeholder="اكتب اسمك هنا...">
+                <p class="helper">سيتم تسجيل نتائج التحقيق باسمك على هذا الجهاز.</p>
+            </div>
+
+            <div class="status-pill">
+                <span class="status-dot"></span>
+                غرفة التدريب جاهزة
+            </div>
+        </div>
+    </section>
+
+    <!-- CASES -->
+    <div class="section-heading">
+        <div class="section-number">02</div>
+        <div>
+            <h2>القضايا المتاحة</h2>
+            <p>اختر بلاغًا لبدء التحقيق</p>
+        </div>
+    </div>
+
+    <section class="panel" id="case-selection">
+        <p class="panel-intro">
+            كل قضية تحتوي على سيناريو وأدلة مختلفة. اقرأ تفاصيل البلاغ بعناية قبل اتخاذ أي قرار.
+        </p>
+
+        <div class="case-grid" id="case-list"></div>
+
+        <div class="progress-box">
+            <div class="progress-top">
+                <span>إنجاز القضايا</span>
+                <span id="progress-label">0 من 3 قضايا</span>
+            </div>
+            <div class="progress-track">
+                <div class="progress-fill" id="progress-fill"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- INVESTIGATION -->
+    <div id="investigation-area" class="hidden">
+
+        <div class="section-heading">
+            <div class="section-number">03</div>
+            <div>
+                <h2>مسار التحقيق</h2>
+                <p>اتبع مراحل التحقيق بالترتيب</p>
+            </div>
+        </div>
+
+        <div class="stage-track">
+            <div class="stage active" id="stage-1">
+                <span>📩</span>
+                استلام البلاغ
+            </div>
+            <div class="stage" id="stage-2">
+                <span>🔎</span>
+                فحص الأدلة
+            </div>
+            <div class="stage" id="stage-3">
+                <span>📊</span>
+                تحليل الحادثة
+            </div>
+            <div class="stage" id="stage-4">
+                <span>📄</span>
+                التقييم والتقرير
+            </div>
+        </div>
+
+        <div class="section-heading">
+            <div class="section-number">A</div>
+            <div>
+                <h2>استلام البلاغ</h2>
+                <p>افهم ما حدث قبل بدء التحليل</p>
+            </div>
+        </div>
+
+        <section class="panel">
+            <div class="case-header">
+                <h3 id="case-title"></h3>
+                <span class="case-tag" id="case-level"></span>
+            </div>
+            <div class="case-description" id="case-description"></div>
+        </section>
+
+        <div class="section-heading">
+            <div class="section-number">B</div>
+            <div>
+                <h2>فحص الأدلة</h2>
+                <p>اختر الأدلة التي تعتقد أنها مرتبطة بالحادثة</p>
+            </div>
+        </div>
+
+        <section class="panel">
+            <p class="panel-intro">
+                افحص كل معلومة، وقارن بينها. ليس كل شيء في السجلات دليلًا على وجود تهديد.
+            </p>
+
+            <div class="evidence-grid" id="evidence-list"></div>
+
+            <div class="evidence-count" id="evidence-count">
+                الأدلة المختارة: 0
+            </div>
+
+            <div class="hint">
+                💡 تذكّر: المحلل الجيد لا يعتمد على التخمين، بل يربط بين الأدلة ويبحث عن المؤشرات المهمة.
+            </div>
+        </section>
+
+        <div class="section-heading">
+            <div class="section-number">C</div>
+            <div>
+                <h2>تحليل الحادثة واتخاذ القرار</h2>
+                <p>الآن حان دورك كمحلل سيبراني</p>
+            </div>
+        </div>
+
+        <section class="panel">
+
+            <div class="question">
+                <div class="question-title"><span>01</span> ما نوع الحادثة أو التهديد المحتمل؟</div>
+                <select id="threat-type" onchange="updateStage(3)">
+                    <option value="">اختر إجابتك</option>
+                    <option value="suspicious-login">نشاط تسجيل دخول غير معتاد</option>
+                    <option value="phishing">محاولة تصيد إلكتروني</option>
+                    <option value="data-access">وصول غير معتاد إلى البيانات</option>
+                    <option value="normal">نشاط طبيعي لا توجد به مؤشرات مقلقة</option>
+                </select>
+            </div>
+
+            <div class="question">
+                <div class="question-title"><span>02</span> ما مستوى الخطورة الذي تقترحه؟</div>
+                <select id="risk-level" onchange="updateStage(3)">
+                    <option value="">اختر مستوى الخطورة</option>
+                    <option value="low">منخفض</option>
+                    <option value="medium">متوسط</option>
+                    <option value="high">مرتفع</option>
+                </select>
+            </div>
+
+            <div class="question">
+                <div class="question-title"><span>03</span> ما العنصر الذي يحتاج إلى مراجعة؟</div>
+                <select id="affected-system" onchange="updateStage(3)">
+                    <option value="">اختر العنصر</option>
+                    <option value="account">حساب المستخدم</option>
+                    <option value="email">البريد الإلكتروني</option>
+                    <option value="data">البيانات والملفات</option>
+                    <option value="device">الجهاز المستخدم</option>
+                    <option value="none">لا يوجد عنصر يحتاج إلى مراجعة</option>
+                </select>
+            </div>
+
+            <div class="question">
+                <div class="question-title"><span>04</span> ما الإجراء الأنسب للتعامل مع الحادثة؟</div>
+                <select id="response-action" onchange="updateStage(3)">
+                    <option value="">اختر الإجراء</option>
+                    <option value="review">مراجعة السجلات والتحقق من النشاط</option>
+                    <option value="verify">التحقق من هوية صاحب الحساب عبر القنوات الرسمية</option>
+                    <option value="report">إبلاغ فريق الأمن السيبراني المختص</option>
+                    <option value="ignore">تجاهل الحادثة دون مراجعة</option>
+                    <option value="confirm">اعتبار الاختراق مؤكدًا دون التحقق</option>
+                </select>
+            </div>
+
+            <div class="question">
+                <div class="question-title"><span>05</span> اشرح سبب اختياراتك</div>
+                <textarea id="reason" oninput="updateStage(3)"
+                    placeholder="اكتب الأدلة التي اعتمدت عليها، ولماذا اخترت هذا التصنيف ومستوى الخطورة والإجراء..."></textarea>
+            </div>
+
+            <p class="helper">
+                يجب إكمال جميع الأسئلة واختيار دليل واحد على الأقل قبل تسليم التحقيق.
+            </p>
+
+            <button class="btn btn-primary" onclick="evaluateInvestigation()">
+                تسليم التحقيق ←
+            </button>
+        </section>
+    </div>
+
+    <!-- EVALUATION -->
+    <section class="panel result-box" id="evaluation-result">
+        <div class="section-heading" style="margin-top:0">
+            <div class="section-number">04</div>
+            <div>
+                <h2>نتيجة التحقيق</h2>
+                <p>تقييم أدائك كمحلل سيبراني</p>
+            </div>
+        </div>
+
+        <div class="result-top">
+            <div class="score-circle" id="score-circle">
+                <div>
+                    <strong id="score-display">0</strong>
+                    <small>من 100</small>
+                </div>
+            </div>
+
+            <div class="result-message">
+                <h3 id="result-heading">نتيجة التحليل</h3>
+                <p id="result-message"></p>
+            </div>
+        </div>
+
+        <div class="result-details" id="feedback-details"></div>
+
+        <div class="button-row" id="report-actions">
+            <button class="btn btn-success" onclick="generateReport()">إنشاء التقرير النهائي</button>
+            <button class="btn btn-secondary" onclick="resetCurrentCase()">إعادة حل القضية</button>
+            <button class="btn btn-primary" onclick="nextCase()">القضية التالية ←</button>
+        </div>
+    </section>
+
+    <!-- REPORT -->
+    <div class="section-heading">
+        <div class="section-number">05</div>
+        <div>
+            <h2>التقرير النهائي</h2>
+            <p>ملخص التحقيق ونتيجة التحليل</p>
+        </div>
+    </div>
+
+    <section class="panel">
+        <p class="panel-intro">
+            بعد إكمال التحقيق، يمكنك إنشاء تقرير بنتيجة عملك وطباعته أو حفظه بصيغة PDF.
+        </p>
+
+        <div id="incident-report" class="report"></div>
+
+        <div class="button-row" id="report-buttons">
+            <button class="btn btn-primary" onclick="generateReport()">إنشاء التقرير</button>
+            <button class="btn btn-secondary" onclick="window.print()">طباعة / حفظ PDF</button>
+        </div>
+    </section>
+
+    <footer>
+        CYBER SMART · LEARN TODAY TO PROTECT TOMORROW
+    </footer>
+
+</div>
+
+<script>
+const cases = [
+    {
+        id: 1,
+        title: "القضية الأولى: تسجيل دخول غير معتاد",
+        level: "مبتدئ",
+        icon: "🔐",
+        description:
+            "تلقى فريق الدعم بلاغًا عن نشاط غير معتاد على حساب أحد الموظفين. " +
+            "توضح السجلات وجود محاولات دخول فاشلة في وقت متأخر من الليل، " +
+            "ومن جهاز غير معتاد، بينما كانت هناك محاولات دخول طبيعية خلال ساعات العمل. " +
+            "مهمتك هي فحص السجلات وتحديد ما إذا كانت هناك مؤشرات تستحق التحقيق.",
+        evidence: [
+            { title: "سجل دخول صباحي", description: "09:00 صباحًا - الحساب سجل الدخول بنجاح من الجهاز المعتاد.", important: false },
+            { title: "محاولة دخول فاشلة", description: "02:00 صباحًا - محاولة دخول فاشلة من جهاز غير معتاد.", important: true },
+            { title: "تكرار محاولات فاشلة", description: "ثلاث محاولات فاشلة متتالية خلال فترة قصيرة.", important: true },
+            { title: "تسجيل دخول طبيعي", description: "11:00 صباحًا - دخول ناجح من الجهاز المعتاد.", important: false },
+            { title: "تغير الجهاز", description: "ظهور جهاز لم يسبق ربطه بالحساب في السجلات.", important: true }
+        ],
+        answers: {
+            threat: "suspicious-login",
+            risk: "high",
+            affected: "account",
+            action: "review"
+        },
+        explanation:
+            "تكرار المحاولات الفاشلة في وقت غير معتاد ومن جهاز غير معروف يُعد مؤشرًا يستحق المراجعة، لكنه لا يثبت وحده وقوع اختراق."
+    },
+    {
+        id: 2,
+        title: "القضية الثانية: رسالة بريد مشبوهة",
+        level: "متوسط",
+        icon: "📧",
+        description:
+            "أبلغ أحد الطلاب عن وصول رسالة بريد إلكتروني تدّعي أنها من إدارة المؤسسة. " +
+            "تطلب الرسالة تحديث بيانات الحساب من خلال رابط غير معروف، " +
+            "وتستخدم لغة توحي بضرورة التصرف بسرعة. مهمتك فحص خصائص الرسالة وتحديد مدى الاشتباه فيها.",
+        evidence: [
+            { title: "عنوان المرسل", description: "عنوان البريد لا يتطابق مع النطاق الرسمي للمؤسسة.", important: true },
+            { title: "طلب بيانات الحساب", description: "الرسالة تطلب إدخال بيانات الحساب عبر رابط خارجي.", important: true },
+            { title: "لغة الرسالة", description: "تستخدم الرسالة عبارات استعجال وتهديد بإيقاف الحساب.", important: true },
+            { title: "رسالة من الإدارة", description: "رسالة أخرى من النطاق الرسمي تتحدث عن موعد اجتماع.", important: false },
+            { title: "رابط غير معروف", description: "الرابط الظاهر لا يتبع الموقع الرسمي للمؤسسة.", important: true }
+        ],
+        answers: {
+            threat: "phishing",
+            risk: "high",
+            affected: "email",
+            action: "verify"
+        },
+        explanation:
+            "اختلاف عنوان المرسل وطلب بيانات الحساب عبر رابط خارجي والضغط على المستلم للتصرف بسرعة، كلها مؤشرات شائعة لمحاولات التصيد. يجب التحقق من الرسالة عبر القنوات الرسمية."
+    },
+    {
+        id: 3,
+        title: "القضية الثالثة: الوصول إلى ملفات غير معتادة",
+        level: "متقدم",
+        icon: "📂",
+        description:
+            "لاحظ مسؤول النظام أن أحد الحسابات قام بالوصول إلى عدد كبير من الملفات خلال فترة زمنية قصيرة، " +
+            "رغم أن طبيعة عمل صاحب الحساب لا تتطلب عادةً هذا النوع من الوصول. " +
+            "لا توجد معلومات كافية لتأكيد وجود اختراق. مهمتك تحليل المؤشرات وتحديد الخطوة المناسبة.",
+        evidence: [
+            { title: "عدد كبير من الملفات", description: "الحساب وصل إلى عدد من الملفات أكبر من معدله المعتاد.", important: true },
+            { title: "وقت النشاط", description: "النشاط حدث خارج ساعات العمل المعتادة.", important: true },
+            { title: "صلاحيات الحساب", description: "الحساب لديه صلاحيات وصول إلى بعض الملفات.", important: true },
+            { title: "نشاط يومي معتاد", description: "الحساب يفتح عادةً عددًا محدودًا من الملفات خلال اليوم.", important: true },
+            { title: "بلاغ عن عطل بالشاشة", description: "بلاغ فني قديم عن مشكلة في شاشة أحد الأجهزة.", important: false }
+        ],
+        answers: {
+            threat: "data-access",
+            risk: "medium",
+            affected: "data",
+            action: "report"
+        },
+        explanation:
+            "الوصول إلى عدد كبير من الملفات في وقت غير معتاد مقارنةً بسلوك الحساب يستحق المراجعة. لكن وجود صلاحيات وصول لا يعني بالضرورة إساءة استخدامها، ولذلك يجب جمع معلومات إضافية وإبلاغ الفريق المختص."
+    }
+];
+
+let currentCaseIndex = 0;
+let selectedEvidence = [];
+let completedCases = {};
+let currentEvaluation = null;
+
+function renderCases() {
+    const container = document.getElementById("case-list");
+
+    container.innerHTML = cases.map((item, index) => `
+        <div class="case-card ${index === currentCaseIndex && !document.getElementById("investigation-area").classList.contains("hidden") ? "active" : ""}"
+             onclick="selectCase(${index})">
+
+            <div class="case-icon">${item.icon}</div>
+            <h3>${item.title}</h3>
+            <p>${item.description.substring(0, 100)}...</p>
+
+            <div class="case-meta">
+                <span class="case-tag">${item.level}</span>
+                ${completedCases[item.id] ? '<span class="case-done">✓ تم الحل</span>' : '<span class="case-tag">قضية تدريبية</span>'}
+            </div>
+        </div>
+    `).join("");
+
+    updateProgress();
+}
+
+function updateProgress() {
+    const count = Object.keys(completedCases).length;
+    document.getElementById("progress-label").textContent =
+        `${count} من ${cases.length} قضايا`;
+
+    document.getElementById("progress-fill").style.width =
+        (count / cases.length * 100) + "%";
+}
+
+function updateStage(stageNumber) {
+    for (let i = 1; i <= 4; i++) {
+        const element = document.getElementById("stage-" + i);
+        element.classList.remove("active", "completed");
+
+        if (i < stageNumber) element.classList.add("completed");
+        if (i === stageNumber) element.classList.add("active");
+    }
+
+    if (stageNumber >= 2) {
+        document.getElementById("evidence-count").textContent =
+            "الأدلة المختارة: " + selectedEvidence.length;
+    }
+}
+
+function selectCase(index) {
+    const name = document.getElementById("student-name").value.trim();
+
+    if (!name) {
+        alert("من فضلك اكتب اسمك أولًا قبل بدء التحقيق.");
+        document.getElementById("student-name").focus();
+        return;
+    }
+
+    currentCaseIndex = index;
+    currentEvaluation = null;
+    selectedEvidence = [];
+
+    document.getElementById("investigation-area").classList.remove("hidden");
+    document.getElementById("evaluation-result").style.display = "none";
+    document.getElementById("incident-report").style.display = "none";
+
+    renderCases();
+    renderCurrentCase();
+    updateStage(1);
+
+    document.getElementById("investigation-area").scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+    });
+}
+
+function renderCurrentCase() {
+    const item = cases[currentCaseIndex];
+
+    document.getElementById("case-title").textContent = item.title;
+    document.getElementById("case-level").textContent =
+        "مستوى الصعوبة: " + item.level;
+    document.getElementById("case-description").textContent =
+        item.description;
+
+    document.getElementById("evidence-list").innerHTML =
+        item.evidence.map((evidence, index) => `
+            <div class="evidence-card">
+                <label>
+                    <input type="checkbox" value="${index}" onchange="updateEvidenceSelection()">
+                    <span>
+                        <strong>${evidence.title}</strong>
+                        <p>${evidence.description}</p>
+                    </span>
+                </label>
+            </div>
+        `).join("");
+
+    document.getElementById("threat-type").value = "";
+    document.getElementById("risk-level").value = "";
+    document.getElementById("affected-system").value = "";
+    document.getElementById("response-action").value = "";
+    document.getElementById("reason").value = "";
+    document.getElementById("evidence-count").textContent = "الأدلة المختارة: 0";
+}
+
+function updateEvidenceSelection() {
+    const checked = document.querySelectorAll(
+        '#evidence-list input[type="checkbox"]:checked'
+    );
+
+    selectedEvidence = Array.from(checked).map(item => Number(item.value));
+
+    document.getElementById("evidence-count").textContent =
+        "الأدلة المختارة: " + selectedEvidence.length;
+
+    updateStage(2);
+}
+
+function evaluateInvestigation() {
+    const studentName = document.getElementById("student-name").value.trim();
+
+    if (!studentName) {
+        alert("اكتب اسم الطالب أولًا.");
+        return;
+    }
+
+    const item = cases[currentCaseIndex];
+
+    const threat = document.getElementById("threat-type").value;
+    const risk = document.getElementById("risk-level").value;
+    const affected = document.getElementById("affected-system").value;
+    const action = document.getElementById("response-action").value;
+    const reason = document.getElementById("reason").value.trim();
+
+    if (!threat || !risk || !affected || !action || !reason) {
+        alert("أكمل جميع أسئلة التحليل واكتب سبب اختياراتك قبل التسليم.");
+        return;
+    }
+
+    if (selectedEvidence.length === 0) {
+        alert("اختر دليلًا واحدًا على الأقل قبل تسليم التحقيق.");
+        return;
+    }
+
+    let score = 0;
+    const feedback = [];
+
+    const correctEvidence = item.evidence
+        .map((evidence, index) => evidence.important ? index : null)
+        .filter(index => index !== null);
+
+    let evidenceCorrect = 0;
+
+    correctEvidence.forEach(index => {
+        if (selectedEvidence.includes(index)) evidenceCorrect++;
+    });
+
+    const wrongEvidence = selectedEvidence.filter(index =>
+        !item.evidence[index].important
+    );
+
+    const evidenceScore = Math.round(
+        Math.max(0,
+            (evidenceCorrect - wrongEvidence.length) / correctEvidence.length
+        ) * 30
+    );
+
+    score += evidenceScore;
+
+    feedback.push({
+        title: "فحص الأدلة",
+        score: evidenceScore,
+        max: 30,
+        message:
+            `اخترت ${evidenceCorrect} من ${correctEvidence.length} أدلة مهمة، ` +
+            `واخترت ${wrongEvidence.length} أدلة غير مرتبطة مباشرة بالحادثة.`
+    });
+
+    const threatCorrect = threat === item.answers.threat;
+    if (threatCorrect) score += 20;
+
+    feedback.push({
+        title: "تحديد نوع الحادثة",
+        score: threatCorrect ? 20 : 0,
+        max: 20,
+        message: threatCorrect
+            ? "تحديدك لنوع الحادثة صحيح."
+            : "راجع وصف القضية والأدلة لتحديد نوع الحادثة بشكل أدق."
+    });
+
+    const riskCorrect = risk === item.answers.risk;
+    if (riskCorrect) score += 15;
+
+    feedback.push({
+        title: "تقييم مستوى الخطورة",
+        score: riskCorrect ? 15 : 0,
+        max: 15,
+        message: riskCorrect
+            ? "تقييم مستوى الخطورة مناسب للحالة التدريبية."
+            : "فكر في عدد المؤشرات ومدى تأثيرها قبل تحديد مستوى الخطورة."
+    });
+
+    const affectedCorrect = affected === item.answers.affected;
+    if (affectedCorrect) score += 15;
+
+    feedback.push({
+        title: "تحديد العنصر الذي يحتاج إلى مراجعة",
+        score: affectedCorrect ? 15 : 0,
+        max: 15,
+        message: affectedCorrect
+            ? "حددت العنصر المناسب للمراجعة."
+            : "راجع تفاصيل البلاغ لتحديد العنصر الأكثر ارتباطًا بالحادثة."
+    });
+
+    const actionCorrect = action === item.answers.action;
+    if (actionCorrect) score += 20;
+
+    feedback.push({
+        title: "اختيار الإجراء المناسب",
+        score: actionCorrect ? 20 : 0,
+        max: 20,
+        message: actionCorrect
+            ? "اخترت إجراءً مناسبًا للتعامل مع الحالة."
+            : "ينبغي التحقق من المعلومات وإشراك الفريق المختص بدلًا من تجاهل المؤشرات أو إصدار حكم غير مؤكد."
+    });
+
+    currentEvaluation = {
+        studentName,
+        caseId: item.id,
+        caseTitle: item.title,
+        score,
+        feedback,
+        threat,
+        risk,
+        affected,
+        action,
+        reason,
+        selectedEvidence: selectedEvidence.map(index => item.evidence[index].title),
+        explanation: item.explanation,
+        date: new Date().toLocaleString("ar-EG")
+    };
+
+    completedCases[item.id] = currentEvaluation;
+
+    saveIncidentResult(currentEvaluation);
+    showEvaluation(currentEvaluation);
+    renderCases();
+    updateStage(4);
+}
+
+function showEvaluation(result) {
+    const box = document.getElementById("evaluation-result");
+    box.style.display = "block";
+
+    document.getElementById("score-display").textContent = result.score;
+
+    const degree = result.score * 3.6;
+    document.getElementById("score-circle").style.background =
+        `radial-gradient(circle, #10243c 57%, transparent 59%), conic-gradient(var(--cyan) ${degree}deg, #1d3a56 ${degree}deg)`;
+
+    let heading;
+    let message;
+
+    if (result.score >= 85) {
+        heading = "أداء ممتاز!";
+        message = "أظهرت قدرة جيدة على تحليل الأدلة واتخاذ القرار.";
+    } else if (result.score >= 65) {
+        heading = "أداء جيد!";
+        message = "راجع الملاحظات لتحسين دقة تحليلك.";
+    } else {
+        heading = "تحتاج إلى مزيد من التدريب";
+        message = "راجع الأدلة وفكر في العلاقة بينها قبل إصدار القرار.";
+    }
+
+    document.getElementById("result-heading").textContent = heading;
+    document.getElementById("result-message").textContent = message;
+
+    document.getElementById("feedback-details").innerHTML =
+        result.feedback.map(item => `
+            <div class="feedback-item ${
+                item.score === item.max ? "feedback-correct" : "feedback-wrong"
+            }">
+                <strong>${item.title}</strong>
+                <p>الدرجة: ${item.score} من ${item.max}</p>
+                <p>${item.message}</p>
+            </div>
+        `).join("") + `
+            <div class="feedback-item">
+                <strong>التفسير التدريبي للقضية</strong>
+                <p>${result.explanation}</p>
+            </div>
+        `;
+
+    box.scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+function saveIncidentResult(result) {
+    const storageKey = "cyberSmartIncidentResults";
+    let savedResults = [];
+
+    try {
+        savedResults = JSON.parse(localStorage.getItem(storageKey)) || [];
+    } catch (error) {
+        savedResults = [];
+    }
+
+    const existingIndex = savedResults.findIndex(item =>
+        item.studentName === result.studentName &&
+        item.caseId === result.caseId
+    );
+
+    if (existingIndex >= 0) {
+        savedResults[existingIndex] = result;
+    } else {
+        savedResults.push(result);
+    }
+
+    localStorage.setItem(storageKey, JSON.stringify(savedResults));
+}
+
+function generateReport() {
+    if (!currentEvaluation) {
+        alert("يجب تسليم التحقيق والحصول على التقييم أولًا.");
+        return;
+    }
+
+    const result = currentEvaluation;
+    const report = document.getElementById("incident-report");
+
+    report.innerHTML = `
+        <h2>CYBER SMART</h2>
+        <h2>تقرير تحليل حادثة سيبرانية</h2>
+        <hr>
+
+        <h3>بيانات المحلل</h3>
+        <p><strong>اسم الطالب:</strong> ${escapeHTML(result.studentName)}</p>
+        <p><strong>تاريخ التقرير:</strong> ${result.date}</p>
+        <p><strong>القضية:</strong> ${escapeHTML(result.caseTitle)}</p>
+
+        <h3>أولًا: الأدلة التي اختارها الطالب</h3>
+        <ul>
+            ${result.selectedEvidence.map(item =>
+                `<li>${escapeHTML(item)}</li>`
+            ).join("")}
+        </ul>
+
+        <h3>ثانيًا: نتائج التحليل</h3>
+        <p>نوع الحادثة: ${getThreatName(result.threat)}</p>
+        <p>مستوى الخطورة المختار: ${getRiskName(result.risk)}</p>
+        <p>العنصر الذي يحتاج إلى مراجعة: ${getAffectedName(result.affected)}</p>
+        <p>الإجراء المقترح: ${getActionName(result.action)}</p>
+
+        <h3>ثالثًا: تفسير الطالب</h3>
+        <p>${escapeHTML(result.reason)}</p>
+
+        <h3>رابعًا: نتيجة التقييم</h3>
+        <p><strong>الدرجة النهائية: ${result.score} من 100</strong></p>
+
+        ${result.feedback.map(item => `
+            <p>${item.title}: ${item.score} من ${item.max}</p>
+        `).join("")}
+
+        <h3>خامسًا: التفسير والتوصية التعليمية</h3>
+        <p>${result.explanation}</p>
+        <p>
+            يجب التحقق من الأدلة والمعلومات قبل اتخاذ أي إجراء فعلي.
+            لا تمثل المؤشرات التدريبية وحدها إثباتًا قاطعًا لوقوع اختراق.
+        </p>
+
+        <hr>
+        <p><strong>Cyber Smart - تعلم اليوم لتحمي نفسك غدًا</strong></p>
+    `;
+
+    report.style.display = "block";
+    report.scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+function getThreatName(value) {
+    const names = {
+        "suspicious-login": "نشاط تسجيل دخول غير معتاد",
+        "phishing": "محاولة تصيد إلكتروني",
+        "data-access": "وصول غير معتاد إلى البيانات",
+        "normal": "نشاط طبيعي"
+    };
+    return names[value] || value;
+}
+
+function getRiskName(value) {
+    const names = { low: "منخفض", medium: "متوسط", high: "مرتفع" };
+    return names[value] || value;
+}
+
+function getAffectedName(value) {
+    const names = {
+        account: "حساب المستخدم",
+        email: "البريد الإلكتروني",
+        data: "البيانات والملفات",
+        device: "الجهاز المستخدم",
+        none: "لا يوجد عنصر يحتاج إلى مراجعة"
+    };
+    return names[value] || value;
+}
+
+function getActionName(value) {
+    const names = {
+        review: "مراجعة السجلات والتحقق من النشاط",
+        verify: "التحقق من هوية صاحب الحساب عبر القنوات الرسمية",
+        report: "إبلاغ فريق الأمن السيبراني المختص",
+        ignore: "تجاهل الحادثة",
+        confirm: "اعتبار الاختراق مؤكدًا دون التحقق"
+    };
+    return names[value] || value;
+}
+
+function escapeHTML(value) {
+    return String(value).replace(/[&<>"']/g, function(character) {
+        const characters = {
+            "&": "&amp;",
+            "<": "&lt;",
+            ">": "&gt;",
+            '"': "&quot;",
+            "'": "&#039;"
+        };
+        return characters[character];
+    });
+}
+
+function resetCurrentCase() {
+    if (!confirm("هل تريد إعادة حل هذه القضية من البداية؟")) return;
+
+    currentEvaluation = null;
+    selectedEvidence = [];
+
+    document.getElementById("evaluation-result").style.display = "none";
+    document.getElementById("incident-report").style.display = "none";
+
+    renderCurrentCase();
+    updateStage(1);
+
+    document.getElementById("investigation-area").scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+    });
+}
+
+function nextCase() {
+    if (!currentEvaluation) {
+        alert("يجب إنهاء التحقيق الحالي أولًا.");
+        return;
+    }
+
+    const nextIndex = currentCaseIndex + 1;
+
+    if (nextIndex >= cases.length) {
+        alert("ممتاز! لقد وصلت إلى نهاية القضايا التدريبية الثلاث.");
+        document.getElementById("case-selection").scrollIntoView({
+            behavior: "smooth"
+        });
+        return;
+    }
+
+    selectCase(nextIndex);
+}
+
+renderCases();
+</script>
+</body>
+</html>

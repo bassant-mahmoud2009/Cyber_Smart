@@ -1,0 +1,1226 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cyber Smart | Teacher Dashboard</title>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+
+:root{
+--bg:#090e1d;
+--panel:#141d32;
+--border:#263653;
+--text:#f2f5ff;
+--muted:#9ba9c2;
+--cyan:#35d6e8;
+--purple:#9b7cff;
+--pink:#ff6b9d;
+--green:#39d6a0;
+--orange:#ffb454
+}
+
+body{
+font-family:Arial,sans-serif;
+background:radial-gradient(circle at 10% 0%,#172447 0,transparent 35%),var(--bg);
+color:var(--text);
+padding:28px;
+min-height:100vh
+}
+
+header{
+display:flex;
+justify-content:space-between;
+align-items:center;
+gap:15px;
+flex-wrap:wrap;
+margin-bottom:30px
+}
+
+.brand{display:flex;align-items:center;gap:14px}
+
+.logo{
+width:52px;
+height:52px;
+display:grid;
+place-items:center;
+border-radius:15px;
+background:linear-gradient(135deg,var(--cyan),var(--purple));
+color:#09101f;
+font-size:25px;
+font-weight:bold
+}
+
+header h1{color:var(--cyan);margin-bottom:7px}
+header p,.muted{color:var(--muted);font-size:14px}
+
+.actions{display:flex;gap:10px;flex-wrap:wrap}
+
+.back,.action-btn{
+color:var(--cyan);
+text-decoration:none;
+border:1px solid var(--cyan);
+padding:11px 17px;
+border-radius:10px;
+background:transparent;
+cursor:pointer;
+font-size:14px
+}
+
+.action-btn.primary{
+background:linear-gradient(135deg,#1d6070,#37305f);
+border-color:#43899a;
+color:#fff
+}
+
+.action-btn.danger{border-color:#a84d70;color:#ff9abb}
+
+.section-title{margin:30px 0 16px;font-size:20px}
+
+.stats{
+display:grid;
+grid-template-columns:repeat(4,minmax(0,1fr));
+gap:16px
+}
+
+.stat-card{
+background:var(--panel);
+border:1px solid var(--border);
+border-radius:17px;
+padding:21px;
+position:relative;
+overflow:hidden
+}
+
+.stat-card:after{
+content:"";
+position:absolute;
+width:90px;
+height:90px;
+border-radius:50%;
+left:-30px;
+bottom:-45px;
+background:var(--accent);
+opacity:.12
+}
+
+.stat-icon{
+width:42px;
+height:42px;
+display:grid;
+place-items:center;
+border-radius:12px;
+background:var(--soft);
+color:var(--accent);
+font-size:21px;
+margin-bottom:16px
+}
+
+.stat-card p{color:var(--muted);font-size:14px}
+.stat-card h2{font-size:30px;margin-top:9px;color:var(--accent)}
+
+.dashboard-grid{
+display:grid;
+grid-template-columns:repeat(2,minmax(0,1fr));
+gap:17px
+}
+
+.panel{
+background:linear-gradient(145deg,#17223a,#111a2e);
+border:1px solid var(--border);
+border-radius:17px;
+padding:23px;
+min-width:0
+}
+
+.panel h3{font-size:17px;margin-bottom:8px}
+
+.panel-subtitle{
+color:var(--muted);
+font-size:13px;
+margin-bottom:22px
+}
+
+.donut-layout{
+display:flex;
+align-items:center;
+justify-content:space-around;
+flex-wrap:wrap;
+gap:20px;
+min-height:190px
+}
+
+.donut{
+width:165px;
+height:165px;
+border-radius:50%;
+display:grid;
+place-items:center;
+position:relative;
+flex-shrink:0;
+background:#293750
+}
+
+.donut:before{
+content:"";
+position:absolute;
+width:112px;
+height:112px;
+background:#141d32;
+border-radius:50%
+}
+
+.donut-center{
+position:relative;
+z-index:1;
+text-align:center
+}
+
+.donut-center strong{display:block;font-size:27px}
+.donut-center span{color:var(--muted);font-size:12px}
+
+.legend{display:flex;flex-direction:column;gap:15px;min-width:125px}
+
+.legend-item{
+display:flex;
+align-items:center;
+gap:9px;
+color:var(--muted);
+font-size:13px
+}
+
+.legend-item strong{color:var(--text);margin-right:auto}
+
+.dot{width:11px;height:11px;border-radius:4px;flex-shrink:0}
+
+.chart-area{
+height:230px;
+display:flex;
+align-items:flex-end;
+justify-content:space-around;
+gap:20px;
+padding:15px 10px 0;
+border-bottom:1px solid #34425c;
+background:repeating-linear-gradient(to top,transparent 0,transparent 56px,#26344b 57px,transparent 58px)
+}
+
+.column{
+flex:1;
+max-width:95px;
+height:100%;
+display:flex;
+flex-direction:column;
+justify-content:flex-end;
+align-items:center;
+gap:10px
+}
+
+.column-value{font-size:13px;font-weight:bold}
+
+.column-bar{
+width:65%;
+min-height:5px;
+border-radius:10px 10px 3px 3px;
+transition:height .5s
+}
+
+.column-label{font-size:12px;color:var(--muted);padding-bottom:10px}
+
+.completion-list{display:grid;gap:19px}
+
+.completion-item{
+display:grid;
+grid-template-columns:85px 1fr 45px;
+align-items:center;
+gap:12px;
+font-size:13px
+}
+
+.completion-track{
+height:12px;
+border-radius:20px;
+background:#293750;
+overflow:hidden
+}
+
+.completion-fill{height:100%;border-radius:20px}
+
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px}
+
+input,select{
+background:#0e172a;
+color:white;
+border:1px solid #354968;
+padding:12px;
+border-radius:9px;
+outline:none
+}
+
+input{flex:1;min-width:200px}
+select{min-width:160px}
+
+.table-wrap{overflow-x:auto}
+
+table{
+width:100%;
+border-collapse:collapse;
+min-width:650px
+}
+
+th,td{
+padding:15px 12px;
+text-align:center;
+border-bottom:1px solid #293750;
+font-size:14px
+}
+
+th{color:var(--cyan);background:#1b2942}
+tr:hover{background:#1c2940}
+
+.status{
+display:inline-block;
+padding:6px 12px;
+border-radius:20px;
+background:#173d38;
+color:var(--green);
+font-size:12px
+}
+
+.status.fail{background:#472536;color:var(--pink)}
+
+.note{color:var(--muted);font-size:13px;margin-top:20px;line-height:1.8}
+
+.empty-message{color:var(--muted);text-align:center;padding:30px}
+
+@media(max-width:1000px){
+.stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+
+@media(max-width:650px){
+body{padding:15px}
+.dashboard-grid{grid-template-columns:1fr}
+.stats{gap:10px}
+.stat-card{padding:15px}
+.stat-card h2{font-size:24px}
+.panel{padding:16px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="brand">
+<div class="logo">CS</div>
+<div>
+<h1>Cyber Smart</h1>
+<p>لوحة تحكم المعلم وتحليل أداء الطلاب</p>
+</div>
+</div>
+
+<div class="actions">
+<a class="back" href="index.html">العودة للمنصة</a>
+<a class="back" href="incident-room.html">غرفة التحقيقات</a>
+<button class="action-btn primary" onclick="refreshDashboard()">↻ تحديث البيانات</button>
+<button class="action-btn danger" onclick="clearDashboardData()">مسح البيانات</button>
+</div>
+</header>
+
+<h2 class="section-title">نظرة عامة على أداء المنصة</h2>
+
+<section class="stats">
+
+<div class="stat-card" style="--accent:#35d6e8;--soft:#173c4b">
+<div class="stat-icon">📝</div>
+<p>إجمالي محاولات الاختبار</p>
+<h2 id="stat-total-attempts">0</h2>
+</div>
+
+<div class="stat-card" style="--accent:#9b7cff;--soft:#302751">
+<div class="stat-icon">📊</div>
+<p>متوسط درجات الاختبارات</p>
+<h2 id="stat-avg-quiz">0%</h2>
+</div>
+
+<div class="stat-card" style="--accent:#ff6b9d;--soft:#472536">
+<div class="stat-icon">🛡️</div>
+<p>إجمالي التحقيقات</p>
+<h2 id="stat-total-incidents">0</h2>
+</div>
+
+<div class="stat-card" style="--accent:#ffb454;--soft:#49351e">
+<div class="stat-icon">📋</div>
+<p>متوسط تقييم التحقيقات</p>
+<h2 id="stat-avg-incident">0</h2>
+</div>
+
+<div class="stat-card" style="--accent:#39d6a0;--soft:#174436">
+<div class="stat-icon">👩‍🎓</div>
+<p>عدد الطلاب</p>
+<h2 id="stat-unique-students">0</h2>
+</div>
+
+<div class="stat-card" style="--accent:#39d6a0;--soft:#174436">
+<div class="stat-icon">✓</div>
+<p>الدرجات الجيدة (70% فأكثر)</p>
+<h2 id="stat-good-scores">0</h2>
+</div>
+
+<div class="stat-card" style="--accent:#35d6e8;--soft:#173c4b">
+<div class="stat-icon">🎯</div>
+<p>المستويات المستخدمة</p>
+<h2 id="stat-levels-count">0</h2>
+</div>
+
+<div class="stat-card" style="--accent:#ffb454;--soft:#49351e">
+<div class="stat-icon">⭐</div>
+<p>إجمالي النقاط المكتسبة</p>
+<h2 id="stat-total-points">0</h2>
+</div>
+
+</section>
+
+<h2 class="section-title">التحليلات والرسوم البيانية</h2>
+
+<section class="dashboard-grid">
+
+<div class="panel">
+<h3>نسبة نجاح المحاولات</h3>
+<p class="panel-subtitle">النجاح عند الحصول على 50% فأكثر</p>
+
+<div class="donut-layout">
+<div class="donut" id="successDonut">
+<div class="donut-center">
+<strong id="successRate">0%</strong>
+<span>نسبة النجاح</span>
+</div>
+</div>
+
+<div class="legend">
+<div class="legend-item">
+<i class="dot" style="background:#39d6a0"></i>
+ناجحون
+<strong id="passedLegend">0</strong>
+</div>
+
+<div class="legend-item">
+<i class="dot" style="background:#ff6b9d"></i>
+يحتاجون دعمًا
+<strong id="failedLegend">0</strong>
+</div>
+</div>
+</div>
+</div>
+
+<div class="panel">
+<h3>توزيع المحاولات حسب المستوى</h3>
+<p class="panel-subtitle">عدد المحاولات في كل مستوى تعليمي</p>
+
+<div class="donut-layout">
+<div class="donut" id="levelDonut">
+<div class="donut-center">
+<strong id="levelTotal">0</strong>
+<span>محاولة</span>
+</div>
+</div>
+
+<div class="legend">
+<div class="legend-item">
+<i class="dot" style="background:#35d6e8"></i>
+مبتدئ
+<strong id="beginnerCount">0</strong>
+</div>
+
+<div class="legend-item">
+<i class="dot" style="background:#9b7cff"></i>
+متوسط
+<strong id="intermediateCount">0</strong>
+</div>
+
+<div class="legend-item">
+<i class="dot" style="background:#ffb454"></i>
+متقدم
+<strong id="advancedCount">0</strong>
+</div>
+</div>
+</div>
+</div>
+
+<div class="panel">
+<h3>متوسط الدرجات حسب المستوى</h3>
+<p class="panel-subtitle">مقارنة أداء الطلاب في كل مستوى</p>
+<div class="chart-area" id="scoreChart"></div>
+</div>
+
+<div class="panel">
+<h3>متوسط النقاط حسب المستوى</h3>
+<p class="panel-subtitle">متوسط النقاط المكتسبة في كل مستوى</p>
+<div class="completion-list" id="completionChart"></div>
+</div>
+
+</section>
+
+<h2 class="section-title">سجل أداء الاختبارات</h2>
+
+<div class="panel">
+<div class="filters">
+<input id="searchInput" type="search" placeholder="ابحث باسم الطالب...">
+
+<select id="levelFilter">
+<option value="all">كل المستويات</option>
+<option value="beginner">مبتدئ</option>
+<option value="intermediate">متوسط</option>
+<option value="advanced">متقدم</option>
+</select>
+</div>
+
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>اسم الطالب</th>
+<th>المستوى</th>
+<th>درجة الاختبار</th>
+<th>النقاط</th>
+<th>الحالة</th>
+<th>التاريخ</th>
+</tr>
+</thead>
+
+<tbody id="results-table">
+<tr><td colspan="7" class="empty-message">جارٍ تحميل النتائج...</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+
+<h2 class="section-title">سجل التحقيقات والبلاغات</h2>
+
+<div class="panel">
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>اسم الطالب</th>
+<th>الحالة / البلاغ</th>
+<th>النتيجة / التقييم</th>
+<th>التاريخ</th>
+</tr>
+</thead>
+
+<tbody id="incident-table">
+<tr><td colspan="5" class="empty-message">لا توجد تحقيقات مسجلة حتى الآن</td></tr>
+</tbody>
+</table>
+</div>
+</div>
+
+<p class="note">
+تعرض لوحة التحكم البيانات المحفوظة محليًا في المتصفح الحالي.
+إذا لم تظهر نتائج، تأكدي من فتح لوحة التحكم من نفس المتصفح الذي تُحفظ فيه نتائج الطلاب.
+</p>
+
+<script>
+'use strict';
+
+const QUIZ_KEYS=[
+"cyberSmartQuizResults",
+"quizResults",
+"cyber_smart_quiz_results",
+"studentQuizResults",
+"results",
+"cyberSmartResults"
+];
+
+const INCIDENT_KEYS=[
+"cyberSmartIncidents",
+"cyberSmartIncidentResults",
+"incidentResults",
+"incidents",
+"cyber_smart_incidents",
+"investigationResults"
+];
+
+const LEVELS=[
+{key:"beginner",name:"مبتدئ",color:"#35d6e8"},
+{key:"intermediate",name:"متوسط",color:"#9b7cff"},
+{key:"advanced",name:"متقدم",color:"#ffb454"}
+];
+
+let quizList=[];
+let incidentList=[];
+
+/* تحويل القيم إلى نص مفهوم بدل [object Object] */
+function displayValue(value){
+
+    if(value===null || value===undefined){
+        return "غير متاح";
+    }
+
+    if(typeof value==="string" || typeof value==="number" || typeof value==="boolean"){
+        return String(value);
+    }
+
+    if(Array.isArray(value)){
+        return value.map(displayValue).join("، ");
+    }
+
+    if(typeof value==="object"){
+
+        const keys=[
+            "percentage",
+            "score",
+            "value",
+            "text",
+            "label",
+            "title",
+            "name",
+            "description",
+            "feedback",
+            "evaluation",
+            "assessment",
+            "result",
+            "status"
+        ];
+
+        for(const key of keys){
+            if(value[key]!==undefined && value[key]!==null){
+                return displayValue(value[key]);
+            }
+        }
+
+        return JSON.stringify(value);
+    }
+
+    return String(value);
+}
+
+function safeParseArray(value){
+
+    if(!value)return[];
+
+    try{
+
+        const parsed=typeof value==="string"?JSON.parse(value):value;
+
+        if(Array.isArray(parsed))return parsed;
+
+        if(parsed&&typeof parsed==="object"){
+
+            for(const k of [
+                "results",
+                "data",
+                "records",
+                "attempts",
+                "items",
+                "students",
+                "incidents"
+            ]){
+
+                if(Array.isArray(parsed[k]))return parsed[k];
+
+            }
+        }
+
+        return[];
+
+    }catch(e){
+
+        console.error("خطأ في قراءة البيانات:",e);
+        return[];
+
+    }
+}
+
+function collectRecords(keys){
+
+    const all=[];
+    const seen=new Set();
+
+    keys.forEach(key=>{
+
+        const parsed=safeParseArray(localStorage.getItem(key));
+
+        parsed.forEach(item=>{
+
+            if(item&&typeof item==="object"){
+
+                const signature=JSON.stringify(item);
+
+                if(!seen.has(signature)){
+                    seen.add(signature);
+                    all.push(item);
+                }
+
+            }
+
+        });
+
+    });
+
+    return all;
+}
+
+function firstValue(obj,keys,fallback=""){
+
+    for(const key of keys){
+
+        const value=obj?.[key];
+
+        if(value!==undefined && value!==null && value!==""){
+            return value;
+        }
+
+    }
+
+    return fallback;
+}
+
+function extractScorePercentage(item){
+
+    let value=firstValue(item,[
+        "percentage",
+        "scorePercentage",
+        "score_percent",
+        "scorePercent",
+        "grade",
+        "score",
+        "result",
+        "mark"
+    ],0);
+
+    if(value&&typeof value==="object"){
+
+        value=firstValue(value,[
+            "percentage",
+            "score",
+            "value",
+            "mark"
+        ],0);
+
+    }
+
+    value=Number(String(value).replace("%",""));
+
+    if(!Number.isFinite(value))return 0;
+
+    if(value>0&&value<=1)value*=100;
+
+    return Math.max(0,Math.min(100,value));
+}
+
+function extractPoints(item){
+
+    let value=firstValue(item,[
+        "points",
+        "earnedPoints",
+        "totalPoints",
+        "xp",
+        "scorePoints"
+    ],0);
+
+    if(value&&typeof value==="object"){
+        value=firstValue(value,["value","points","score"],0);
+    }
+
+    const n=Number(value);
+
+    return Number.isFinite(n)?n:0;
+}
+
+function extractStudentName(item){
+
+    return displayValue(firstValue(item,[
+        "studentName",
+        "student_name",
+        "name",
+        "username",
+        "userName",
+        "student",
+        "fullName"
+    ],"غير محدد"));
+}
+
+function extractLevel(item){
+
+    return displayValue(firstValue(item,[
+        "level",
+        "difficulty",
+        "quizLevel",
+        "stage"
+    ],"غير محدد"));
+}
+
+function extractDate(item){
+
+    return displayValue(firstValue(item,[
+        "date",
+        "createdAt",
+        "timestamp",
+        "submittedAt",
+        "time"
+    ],"غير متاح"));
+}
+
+function normalizeLevel(value){
+
+    const s=String(value||"").toLowerCase().trim();
+
+    if(
+        ["beginner","easy","مبتدئ","مبتدأ","سهل"].includes(s) ||
+        s.includes("مبتد")
+    ){
+        return"beginner";
+    }
+
+    if(
+        ["intermediate","medium","متوسط"].includes(s) ||
+        s.includes("متوسط")
+    ){
+        return"intermediate";
+    }
+
+    if(
+        ["advanced","hard","متقدم","صعب"].includes(s) ||
+        s.includes("متقدم")
+    ){
+        return"advanced";
+    }
+
+    return"unknown";
+}
+
+function levelName(key,original){
+
+    const found=LEVELS.find(x=>x.key===key);
+
+    return found?found.name:(original||"غير محدد");
+}
+
+function normalizeQuiz(item){
+
+    const rawLevel=extractLevel(item);
+    const key=normalizeLevel(rawLevel);
+
+    return{
+        raw:item,
+        name:extractStudentName(item),
+        levelKey:key,
+        level:levelName(key,rawLevel),
+        score:extractScorePercentage(item),
+        points:extractPoints(item),
+        date:extractDate(item)
+    };
+}
+
+function setText(id,value){
+
+    const el=document.getElementById(id);
+
+    if(el)el.textContent=value;
+
+}
+
+/* قراءة تقييم التحقيق إذا كان رقمًا أو نصًا */
+function extractIncidentScore(item){
+
+    const value=firstValue(item,[
+        "score",
+        "percentage",
+        "rating",
+        "evaluation",
+        "points",
+        "resultScore"
+    ],null);
+
+    if(value===null)return null;
+
+    let score=value;
+
+    if(typeof score==="object"){
+
+        score=firstValue(score,[
+            "percentage",
+            "score",
+            "value",
+            "rating",
+            "points"
+        ],null);
+
+    }
+
+    if(score===null)return null;
+
+    if(typeof score==="string"){
+        score=score.replace("%","").trim();
+    }
+
+    const number=Number(score);
+
+    return Number.isFinite(number)?number:null;
+}
+
+function renderStats(){
+
+    const total=quizList.length;
+
+    const avg=total?
+        quizList.reduce((s,x)=>s+x.score,0)/total:0;
+
+    const good=quizList.filter(x=>x.score>=70).length;
+
+    const points=quizList.reduce((s,x)=>s+x.points,0);
+
+    const unique=new Set(
+        quizList.map(x=>x.name).filter(x=>x!=="غير محدد")
+    );
+
+    const incidentScores=incidentList
+        .map(extractIncidentScore)
+        .filter(x=>x!==null);
+
+    const incidentAvg=incidentScores.length?
+        incidentScores.reduce((a,b)=>a+b,0)/incidentScores.length:0;
+
+    setText("stat-total-attempts",total);
+    setText("stat-avg-quiz",Math.round(avg)+"%");
+    setText("stat-total-incidents",incidentList.length);
+    setText("stat-avg-incident",incidentScores.length?Math.round(incidentAvg):"—");
+    setText("stat-unique-students",unique.size);
+    setText("stat-good-scores",good);
+
+    setText(
+        "stat-levels-count",
+        new Set(quizList.map(x=>x.levelKey).filter(x=>x!=="unknown")).size
+    );
+
+    setText("stat-total-points",points);
+
+}
+
+function renderQuizTable(data=quizList){
+
+    const body=document.getElementById("results-table");
+    body.innerHTML="";
+
+    if(!data.length){
+
+        body.innerHTML='<tr><td colspan="7" class="empty-message">لا توجد نتائج اختبارات محفوظة حتى الآن</td></tr>';
+        return;
+
+    }
+
+    data.forEach((s,i)=>{
+
+        const tr=document.createElement("tr");
+        const passed=s.score>=50;
+
+        const vals=[
+            i+1,
+            s.name,
+            s.level,
+            Math.round(s.score)+"%",
+            s.points,
+            "",
+            s.date
+        ];
+
+        vals.forEach((v,j)=>{
+
+            const td=document.createElement("td");
+
+            if(j===5){
+
+                const badge=document.createElement("span");
+
+                badge.className="status"+(passed?"":" fail");
+                badge.textContent=passed?"ناجح":"يحتاج دعمًا";
+
+                td.appendChild(badge);
+
+            }else{
+
+                td.textContent=displayValue(v);
+
+            }
+
+            tr.appendChild(td);
+
+        });
+
+        body.appendChild(tr);
+
+    });
+
+}
+
+function renderIncidentTable(){
+
+    const body=document.getElementById("incident-table");
+    body.innerHTML="";
+
+    if(!incidentList.length){
+
+        body.innerHTML='<tr><td colspan="5" class="empty-message">لا توجد تحقيقات مسجلة حتى الآن</td></tr>';
+        return;
+
+    }
+
+    incidentList.forEach((item,i)=>{
+
+        const tr=document.createElement("tr");
+
+        const name=extractStudentName(item);
+
+        const status=displayValue(firstValue(item,[
+            "status",
+            "incident",
+            "title",
+            "type",
+            "report",
+            "caseName",
+            "description"
+        ],"بلاغ / تحقيق"));
+
+        const result=displayValue(firstValue(item,[
+            "evaluation",
+            "result",
+            "assessment",
+            "feedback",
+            "score",
+            "statusResult"
+        ],"غير متاح"));
+
+        const date=extractDate(item);
+
+        [i+1,name,status,result,date].forEach(v=>{
+
+            const td=document.createElement("td");
+            td.textContent=displayValue(v);
+
+            tr.appendChild(td);
+
+        });
+
+        body.appendChild(tr);
+
+    });
+
+}
+
+function drawDonut(id,values,colors){
+
+    const total=values.reduce((a,b)=>a+b,0);
+    const el=document.getElementById(id);
+
+    if(!el)return;
+
+    if(!total){
+
+        el.style.background="#293750";
+        return;
+
+    }
+
+    let current=0;
+
+    const segments=values.map((v,i)=>{
+
+        const start=current;
+        current+=v/total*100;
+
+        return `${colors[i]} ${start}% ${current}%`;
+
+    });
+
+    el.style.background=`conic-gradient(${segments.join(",")})`;
+
+}
+
+function averageFor(level,field){
+
+    const group=quizList.filter(x=>x.levelKey===level);
+
+    return group.length?
+        group.reduce((s,x)=>s+x[field],0)/group.length:0;
+
+}
+
+function drawAnalytics(){
+
+    const passed=quizList.filter(x=>x.score>=50).length;
+    const failed=quizList.length-passed;
+
+    const rate=quizList.length?
+        Math.round(passed/quizList.length*100):0;
+
+    setText("successRate",rate+"%");
+    setText("passedLegend",passed);
+    setText("failedLegend",failed);
+
+    drawDonut(
+        "successDonut",
+        [passed,failed],
+        ["#39d6a0","#ff6b9d"]
+    );
+
+    const counts=LEVELS.map(
+        l=>quizList.filter(x=>x.levelKey===l.key).length
+    );
+
+    setText("levelTotal",quizList.length);
+    setText("beginnerCount",counts[0]);
+    setText("intermediateCount",counts[1]);
+    setText("advancedCount",counts[2]);
+
+    drawDonut(
+        "levelDonut",
+        counts,
+        LEVELS.map(l=>l.color)
+    );
+
+    const chart=document.getElementById("scoreChart");
+    chart.innerHTML="";
+
+    LEVELS.forEach(l=>{
+
+        const value=Math.round(averageFor(l.key,"score"));
+
+        const col=document.createElement("div");
+        col.className="column";
+
+        col.innerHTML=`
+            <span class="column-value">${value}%</span>
+            <div class="column-bar" style="height:${value}%;background:linear-gradient(to top,${l.color},${l.color}88)"></div>
+            <span class="column-label">${l.name}</span>
+        `;
+
+        chart.appendChild(col);
+
+    });
+
+    const completion=document.getElementById("completionChart");
+    completion.innerHTML="";
+
+    const averages=LEVELS.map(l=>averageFor(l.key,"points"));
+    const max=Math.max(1,...averages);
+
+    LEVELS.forEach((l,i)=>{
+
+        const value=Math.round(averages[i]);
+
+        const item=document.createElement("div");
+        item.className="completion-item";
+
+        item.innerHTML=`
+            <span>${l.name}</span>
+            <div class="completion-track">
+                <div class="completion-fill" style="width:${value/max*100}%;background:${l.color}"></div>
+            </div>
+            <strong>${value}</strong>
+        `;
+
+        completion.appendChild(item);
+
+    });
+
+}
+
+function filterStudents(){
+
+    const search=(
+        document.getElementById("searchInput").value||""
+    ).trim().toLowerCase();
+
+    const level=document.getElementById("levelFilter").value;
+
+    const filtered=quizList.filter(s=>
+        (!search||s.name.toLowerCase().includes(search))&&
+        (level==="all"||s.levelKey===level)
+    );
+
+    renderQuizTable(filtered);
+
+}
+
+function refreshDashboard(){
+
+    try{
+
+        quizList=collectRecords(QUIZ_KEYS).map(normalizeQuiz);
+        incidentList=collectRecords(INCIDENT_KEYS);
+
+        renderStats();
+        renderQuizTable();
+        renderIncidentTable();
+        drawAnalytics();
+        filterStudents();
+
+        console.log("Cyber Smart Dashboard updated",{
+            quizzes:quizList.length,
+            incidents:incidentList.length
+        });
+
+    }catch(error){
+
+        console.error("Dashboard error:",error);
+        alert("حدث خطأ أثناء تحميل بيانات لوحة التحكم. افتحي Console لمعرفة التفاصيل.");
+
+    }
+
+}
+
+function clearDashboardData(){
+
+    if(!confirm("هل أنتِ متأكدة من مسح بيانات الاختبارات والتحقيقات المحفوظة على هذا المتصفح؟ لا يمكن التراجع عن هذه الخطوة.")){
+        return;
+    }
+
+    const keys=[...QUIZ_KEYS,...INCIDENT_KEYS];
+
+    keys.forEach(k=>localStorage.removeItem(k));
+
+    Object.keys(localStorage).forEach(k=>{
+
+        const low=k.toLowerCase();
+
+        if(
+            (low.includes("quiz")||
+            low.includes("result")||
+            low.includes("incident")||
+            low.includes("investigation"))&&
+            !keys.includes(k)
+        ){
+
+            localStorage.removeItem(k);
+
+        }
+
+    });
+
+    refreshDashboard();
+
+}
+
+window.refreshDashboard=refreshDashboard;
+window.clearDashboardData=clearDashboardData;
+window.initDashboard=refreshDashboard;
+
+document.addEventListener("DOMContentLoaded",()=>{
+
+    document.getElementById("searchInput").addEventListener("input",filterStudents);
+
+    document.getElementById("levelFilter").addEventListener("change",filterStudents);
+
+    refreshDashboard();
+
+});
+
+</script>
+
+</body>
+</html>
